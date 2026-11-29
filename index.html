@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow" data-publish>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Двенадцать месяцев · салон красоты в Перми</title>
+<title>Двенадцать месяцев · салон красоты, Пермь</title>
 <meta name="description" content="Стрижка, окрашивание, маникюр, брови и ресницы. Работаем каждый день с 10 до 21.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Приходите за результатом, уходите с уверенностью">
@@ -25,56 +25,7 @@
 :root { --c-canvas: #f6f2ec; --c-surface: #ffffff; --c-ink: #1f1c1a; --c-ink-soft: #615a53; --c-accent: #c8553d; --c-accent-ink: #fff8f3; --c-accent-deep: #a8432d; --f-display: "Tenor Sans", "Georgia", serif; --f-text: "Onest", "Segoe UI", system-ui, sans-serif; --h1k: 1.1; }
 </style>
 <link rel="stylesheet" href="style-prod.css">
-<style id="12m-hero-bg">
-.s-hero__bg { display: block !important; }
-.s-hero__bg img { opacity: .72 !important; object-position: 50% 50% !important; filter: saturate(1.02) !important; }
-.s-hero__bg::after {
-  background:
-    linear-gradient(90deg,
-      rgba(247, 240, 230, .6) 0%,
-      rgba(247, 240, 230, .42) 32%,
-      rgba(247, 240, 230, .2) 62%,
-      rgba(247, 240, 230, .1) 100%),
-    linear-gradient(180deg,
-      rgba(247, 240, 230, .3) 0%,
-      rgba(247, 240, 230, .08) 45%,
-      rgba(247, 240, 230, .8) 100%) !important;
-}
-.s-hero .s-lead { color: var(--c-ink) !important; }
-.s-hero h1 { text-shadow: 0 2px 16px rgba(255, 250, 242, .55); }
-.s-hero__photo img { border-color: rgba(168, 130, 63, .45) !important; }
-@media (max-width: 960px) {
-  .s-hero__bg img { opacity: .6 !important; object-position: 50% 50% !important; }
-  .s-hero__bg::after {
-    background: linear-gradient(180deg,
-      rgba(247, 240, 230, .86) 0%,
-      rgba(247, 240, 230, .68) 55%,
-      rgba(247, 240, 230, .93) 100%) !important;
-  }
-}
-/* Фото первого экрана всегда нормальным кадром, а не полоской: на ноутбуках с масштабом
-   Windows окно ниже 1020 px, и общее правило превращало фото в тонкую ленту. */
-/* Совсем низкое окно: фото поменьше, иначе уезжает за сгиб. */
-/* Низкое окно (масштаб Windows 150-175%): фото должно быть кадром, а не лентой.
-   Поэтому на таких окнах ужимаем текст и отступы, а фото оставляем 16:9 без ограничения высоты. */
-@media (min-width: 861px) and (max-height: 800px) {
-  .s-hero { padding-top: 16px !important; padding-bottom: 16px !important; }
-  .s-hero h1 { font-size: clamp(1.8rem, 2.5vw, 2.5rem) !important; line-height: 1.06 !important; }
-  .s-hero .s-lead { font-size: .94rem !important; margin-top: 8px !important; }
-  .s-ticks { margin-top: 8px !important; gap: 4px 14px !important; }
-  .s-ticks li { font-size: .88rem !important; }
-  .s-rating { margin-top: 8px !important; font-size: .88rem !important; }
-  .s-hero__photo { margin-top: 10px !important; }
-  .s-hero__photo img { height: auto !important; aspect-ratio: 16 / 9 !important; max-height: none !important; object-fit: cover !important; }
-}
-/* Фон первого экрана тянется на весь блок: раньше он занимал 78% высоты, и большое фото
-   вылезало за его край, получался шов посреди кадра. */
-.s-hero__bg { height: 100% !important; }
-/* Офер на телефоне крупнее: на узком экране он терялся. */
-@media (max-width: 640px) {
-  .s-hero h1 { font-size: clamp(1.95rem, 8.2vw, 2.6rem) !important; line-height: 1.1 !important; }
-}
-</style><style id="theme-prod">
+<style id="theme-prod">
 /* Тема «Золото и крем» для каркаса «Продающий».
    Цвета взяты с фото салона «Двенадцать месяцев»: тёплый коричневый, золотая надпись, кремовые стены.
    Заголовки набраны Cormorant Garamond, файлы шрифта лежат в fonts темы. */
@@ -102,6 +53,38 @@ h1, h2, h3, .s-widget__title, .s-board__price, .s-total b,
 .s-hero h1 { line-height: 1.04; }
 .s-bar__brand i { background: var(--c-accent); }
 .s-reviews__stars { color: var(--c-accent); }
+
+/* Вуаль первого экрана. Раньше эти правила лежали отдельным файлом в каждом сайте
+   (12m-hero-bg), теперь они часть темы: ставим тему, и дымка над кадром появляется сама.
+   Цвет дымки выводится из фона темы, поэтому любой кремовой теме подойдёт. */
+.s-hero__bg { display: block !important; }
+.s-hero__bg img { opacity: .72 !important; filter: saturate(1.03) !important; }
+.s-hero__bg::after {
+  background:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--c-canvas) 60%, transparent) 0%,
+      color-mix(in srgb, var(--c-canvas) 42%, transparent) 32%,
+      color-mix(in srgb, var(--c-canvas) 20%, transparent) 62%,
+      color-mix(in srgb, var(--c-canvas) 10%, transparent) 100%),
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--c-canvas) 30%, transparent) 0%,
+      color-mix(in srgb, var(--c-canvas) 8%, transparent) 45%,
+      color-mix(in srgb, var(--c-canvas) 80%, transparent) 100%) !important;
+}
+.s-hero .s-lead { color: var(--c-ink) !important; }
+.s-hero h1 { text-shadow: 0 2px 16px color-mix(in srgb, var(--c-surface) 65%, transparent); }
+.s-hero__photo img { border-color: color-mix(in srgb, var(--c-accent) 45%, transparent) !important; }
+
+/* На телефоне кадр темнее: текст идёт поверх всей высоты окна. */
+@media (max-width: 960px) {
+  .s-hero__bg img { opacity: .6 !important; }
+  .s-hero__bg::after {
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--c-canvas) 86%, transparent) 0%,
+      color-mix(in srgb, var(--c-canvas) 68%, transparent) 55%,
+      color-mix(in srgb, var(--c-canvas) 93%, transparent) 100%) !important;
+  }
+}
 
 </style>
 <style id="fix-prod">
@@ -193,6 +176,20 @@ h1, h2, h3, .s-widget__title, .s-board__price, .s-total b,
   .s-chips--col .s-chip--row { min-height: 38px; }
 }
 
+/* Ноутбук с масштабом Windows 150% (1280x641) и окно с панелью браузера (1280x555):
+   фото бизнеса теперь полный кадр 16:9, а не полоска, поэтому оно стало выше на ~180 px
+   и переставало влезать в первый экран. Ужимаем не фото, а текст и отступы: кадр остаётся
+   кадром, а текст, рейтинг и низ фотографии снова в первом экране. */
+@media (min-width: 861px) and (max-height: 720px) {
+  .s-hero { padding-block: 10px 14px; }
+  .s-hero h1 { font-size: calc(clamp(1.55rem, 4.7svh, 2.05rem) * var(--h1k, 1)); line-height: 1.06; }
+  .s-lead { margin-top: 8px; font-size: .92rem; line-height: 1.45; }
+  .s-ticks { margin-top: 10px; gap: 6px 16px; }
+  .s-ticks li { font-size: .86rem; }
+  .s-rating { margin-top: 8px; font-size: .84rem; }
+  .s-hero__photo { margin-top: 10px; }
+}
+
 /* Совсем низкое окно: на 1920x1080 при масштабе 150% и панели браузера остаётся ~555 px,
    без этой ступени кнопка записи уходит под сгиб. */
 @media (min-width: 861px) and (max-height: 620px) {
@@ -211,19 +208,23 @@ h1, h2, h3, .s-widget__title, .s-board__price, .s-total b,
 /* Крупный заголовок занимает первый экран: раньше фото здесь пряталось совсем
    (display: none), и на ноутбуке 1920x885 при масштабе 150% первый экран оставался
    без фотографии. Ученик видел пустоту и просил «сделать, чтобы фото появилось».
-   Теперь фото не прячем никогда: на низких окнах оно просто становится полоской
-   ниже по высоте, а проверка в prod-fix.mjs следит, чтобы оно было видно. */
+   Теперь фото не прячем никогда: на низких окнах ужимается текст, а фото остаётся
+   полным кадром 16:9. Полоски вместо кадра (высота 88-230 px) больше нет: Игорь
+   дважды видел её на своём ноутбуке и просил фото кадром. */
 @media (min-width: 861px) and (max-height: 1019px) {
   .s-hero__photo { display: block; margin-top: 14px; }
-  .s-hero__photo img { aspect-ratio: auto; width: 100%; height: clamp(88px, 17vh, 230px); object-fit: cover; }
+  .s-hero__photo img { height: auto; aspect-ratio: 16 / 9; max-height: none; object-fit: cover; }
 }
-/* Совсем низкое окно (1280x555): полоска фото всё равно должна остаться в первом экране,
-   иначе текст уезжает под сгиб. */
+/* Совсем низкое окно (1280x555): подпись под фото убираем, она и так повторяет адрес,
+   а сам кадр не трогаем. */
 @media (min-width: 861px) and (max-height: 620px) {
   .s-hero__photo { margin-top: 8px; }
-  .s-hero__photo img { height: 100px; }
   .s-hero__photo figcaption { display: none; }
 }
+
+/* Фон первого экрана тянется на весь блок. Пока он занимал 78% высоты, большое фото
+   вылезало за его край и посреди кадра был виден шов между вуалью и её краем. */
+.s-hero__bg { height: 100%; }
 @media (min-width: 861px) and (max-height: 799px) {
   .s-bubble { display: none; }
 }
@@ -277,7 +278,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .s-widget__title { font-size: 1.08rem; }
   .s-chips--col { display: flex; flex-direction: column; flex-wrap: nowrap; }
   .s-chip--row { min-height: 38px; }
-  .s-hero__bg { height: 360px; }
+  .s-hero__bg { height: 100%; }
 }
 
 /* Узкий телефон: фото студии портретное, в 16:9 от него остаётся полоска. */
@@ -305,6 +306,15 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
    На узких экранах показываем всё сразу. */
 @media (max-width: 960px) {
   .s-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ---- офер на телефоне ----------------------------------------------------
+   Шаблон ужимал главный заголовок до 1,27 rem на узких экранах, и офер терялся
+   на фоне кнопок и формы. Правило стоит в конце файла намеренно: оно должно
+   перебивать ступени 860, 600 и 430 px. Размер подобран так, чтобы на 360px
+   начало формы оставалось в первом экране (это проверяет prod-fix.mjs). */
+@media (max-width: 640px) {
+  .s-hero h1 { font-size: calc(clamp(1.7rem, 7.6vw, 2.3rem) * var(--h1k, 1)); line-height: 1.1; }
 }
 
 </style>
@@ -360,26 +370,26 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 <div class="s-board__group">
       <h3 class="s-board__title">Волосы</h3>
       <ul class="s-board__list">
-        <li class="s-board__row"><span class="s-board__name">Окрашивание<em>в один тон, тонирование</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Укладка, локоны, причёска</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Уход за волосами</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
+        <li class="s-board__row"><span class="s-board__name">Окрашивание<em>в один тон, тонирование</em></span></li>
+        <li class="s-board__row"><span class="s-board__name">Укладка, локоны, причёска</span></li>
+        <li class="s-board__row"><span class="s-board__name">Уход за волосами</span></li>
       </ul>
     </div>
 <div class="s-board__group">
       <h3 class="s-board__title">Ногти, брови и ресницы</h3>
       <ul class="s-board__list">
-        <li class="s-board__row"><span class="s-board__name">Маникюр</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Педикюр</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Оформление и окрашивание бровей</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Ресницы, ламинирование</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Депиляция</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
+        <li class="s-board__row"><span class="s-board__name">Маникюр</span></li>
+        <li class="s-board__row"><span class="s-board__name">Педикюр</span></li>
+        <li class="s-board__row"><span class="s-board__name">Оформление и окрашивание бровей</span></li>
+        <li class="s-board__row"><span class="s-board__name">Ресницы, ламинирование</span></li>
+        <li class="s-board__row"><span class="s-board__name">Депиляция</span></li>
       </ul>
     </div>
 <div class="s-board__group">
       <h3 class="s-board__title">Тело и солярий</h3>
       <ul class="s-board__list">
-        <li class="s-board__row"><span class="s-board__name">Массаж<em>в том числе антицеллюлитный</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Солярий</span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
+        <li class="s-board__row"><span class="s-board__name">Массаж<em>в том числе антицеллюлитный</em></span></li>
+        <li class="s-board__row"><span class="s-board__name">Солярий</span></li>
       </ul>
     </div></div>
     <p class="s-note">Полный прайс пришлём в мессенджере: часть цен зависит от мастера и объёма работы.</p>
@@ -396,7 +406,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     </ol>
   </section>
 
-  <section class="s-photos s-reveal" aria-label="Фото"><figure><img class="" src="assets/work1.webp" alt="Локоны и укладка, вид со спины" loading="lazy" decoding="async"><figcaption>Локоны и укладка</figcaption></figure><figure><img class="" src="assets/work2.webp" alt="Маникюр с покрытием на руках" loading="lazy" decoding="async"><figcaption>Маникюр</figcaption></figure><figure><img class="" src="assets/work3.webp" alt="Блонд после окрашивания, вид со спины" loading="lazy" decoding="async"><figcaption>Блонд</figcaption></figure></section>
+  <section class="s-photos s-reveal" aria-label="Фото"><figure><img class="" src="assets/work1.webp" alt="Локоны и укладка, вид со спины" loading="lazy" decoding="async"></figure><figure><img class="" src="assets/work2.webp" alt="Маникюр с покрытием на руках" loading="lazy" decoding="async"></figure><figure><img class="" src="assets/work3.webp" alt="Блонд после окрашивания, вид со спины" loading="lazy" decoding="async"></figure></section>
 
   <section class="s-section s-reveal">
     <header class="s-section__head"><h2>Что обещаем</h2></header>
@@ -426,8 +436,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <div><dt>Адрес</dt><dd>Улица Грибоедова, 74, цокольный этаж, Пермь</dd></div>
         <div><dt>Часы</dt><dd>ежедневно 10:00-21:00</dd></div>
         <div><dt>Телефон</dt><dd><a href="tel:+79129809189">+7 912 980-91-89</a></dd></div>
-        <div><dt>ВКонтакте</dt><dd><a href="https://vk.ru/12months_perm" target="_blank" rel="noopener">vk.ru/12months_perm</a></dd></div>
-      </dl>
+        <div><dt>ВКонтакте</dt><dd><a href="https://vk.ru/12months_perm" target="_blank" rel="noopener">vk.ru/12months_perm</a></dd></div>      </dl>
       <div class="s-contacts__actions">
         <a class="s-btn" href="#widget">Записаться</a>
         <a class="s-btn s-btn--ghost" data-s-msg="whatsapp" href="#">WhatsApp</a>
@@ -439,27 +448,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 <footer class="s-foot"><p>Двенадцать месяцев · Пермь</p><p>Стрижки, окрашивание, маникюр, брови, ресницы, массаж и солярий</p></footer>
 <nav class="s-dock" aria-label="Быстрая связь"><a class="s-btn" href="#widget">Записаться</a><a class="s-btn s-btn--ghost" href="tel:+79129809189">Позвонить</a></nav>
 <script src="style.js" defer></script>
-<script id="12m-js">
-document.querySelectorAll('.s-board__price').forEach((el) => {
-  if (el.textContent.trim() !== 'уточнить') return;
-  const row = el.closest('.s-board__row');
-  el.style.display = 'none';
-  const dots = row && row.querySelector('.s-board__dots');
-  if (dots) dots.style.display = 'none';
-});
-</script><script id="bar-cta">
-(function () {
-  var btn = document.querySelector('.s-bar .s-btn--sm');
-  if (!btn) return;
-  var mq = matchMedia('(max-width: 860px)');
-  function apply() {
-    if (mq.matches) { btn.textContent = 'Услуги'; btn.setAttribute('href', '#prices'); }
-    else { btn.textContent = 'Записаться'; btn.setAttribute('href', '#widget'); }
-  }
-  apply();
-  if (mq.addEventListener) mq.addEventListener('change', apply);
-})();
-</script><script id="fix-prod-dock">
+<script id="fix-prod-dock">
 (function () {
   var dock = document.querySelector('.s-dock');
   if (!dock) return;
@@ -483,5 +472,17 @@ document.querySelectorAll('.s-board__price').forEach((el) => {
   setTimeout(check, 400);
 })();
 </script>
-</body>
+<script id="bar-cta">
+(function () {
+  var btn = document.querySelector('.s-bar .s-btn--sm');
+  if (!btn) return;
+  var mq = matchMedia('(max-width: 860px)');
+  function apply() {
+    if (mq.matches) { btn.textContent = 'Услуги'; btn.setAttribute('href', '#prices'); }
+    else { btn.textContent = 'Записаться'; btn.setAttribute('href', '#widget'); }
+  }
+  apply();
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+})();
+</script></body>
 </html>
