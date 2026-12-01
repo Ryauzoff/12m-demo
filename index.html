@@ -103,22 +103,61 @@ h1, h2, h3, .s-widget__title, .s-board__price, .s-total b,
    Цвета, шрифты и композиция остаются сайта. Телефонные проверки: prod-fix.mjs, размеры
    390x844, 384x695 и 360x740, плюс проверки фото, нижней панели и звёзд. */
 
+/* Шапка: название салона крупнее, чем в шаблоне (там ровно 1rem, и название читалось
+   как подпись), рядом подпись из styles.json, поле brandSuffix: «Мк Бьюти клаб - салон красоты».
+   На телефоне подпись не прячется, а уходит второй строкой и без чёрточки: в одну строку
+   она не помещается рядом с кнопкой «Услуги» и выбивала горизонтальную прокрутку. */
+.s-bar__brand { font-size: clamp(1.08rem, 1.05vw, 1.3rem); }
+.s-bar__note { margin-left: .3em; font-weight: 400; font-size: .9em; color: var(--c-ink-soft); }
+/* Знак клиента вместо цветного кружка шаблона. Логотипы у салонов разные по пропорциям,
+   поэтому задаём только высоту: ширина считается сама, и знак не плющится. */
+.s-bar__brand .s-bar__logo { height: clamp(30px, 2.1vw, 38px); width: auto; flex: none; display: block; }
+/* Название и подпись живут одной колонкой справа от знака. Иначе на телефоне подпись
+   уходила второй строкой от края ссылки и наезжала на логотип: у «Пермского стиля»
+   «ТЕРРИТОРИЯ КРАСОТЫ» залезала на арку. В колонке подпись всегда начинается
+   ровно под названием, на любой ширине экрана. */
+.s-bar__brand .s-bar__name { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.15; min-width: 0; }
+@media (min-width: 861px) {
+  .s-bar__brand .s-bar__name { flex-direction: row; align-items: baseline; gap: 0; }
+}
+@media (max-width: 860px) {
+  .s-bar__brand { flex-wrap: wrap; row-gap: 1px; line-height: 1.15; font-size: 1.06rem; }
+  .s-bar__note { flex-basis: 100%; margin-left: 0; padding-left: 1.35em; font-size: .74rem; }
+  .s-bar__dash { display: none; }
+  .s-bar__brand .s-bar__logo { height: 30px; }
+  .s-bar__brand .s-bar__name .s-bar__note { flex-basis: auto; padding-left: 0; }
+}
+
+/* Широкое окно: полотно 1200 px оставляло по краям по 350 px пустоты, а текстовая
+   колонка первого экрана выходила всего 496 px. Из-за этого крупный офер ломался
+   на пять коротких строк. Расширяем полотно, и офер встаёт в три строки, оставаясь
+   крупным, а фото бизнеса получает больше ширины. Проверка prod-fix сторожит,
+   что фото и форма по-прежнему целиком в первом экране. */
+@media (min-width: 1360px) {
+  :root { --wrap: 1320px; }
+}
+
 @media (min-width: 861px) {
   .s-hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
     gap: clamp(28px, 3.5vw, 48px);
     padding-block: clamp(24px, 4svh, 52px) 36px;
   }
-  .s-hero h1 { font-size: calc(clamp(2.15rem, 3.35vw, 3.15rem) * var(--h1k, 1)); }
+  /* Офер должен бросаться в глаза: на высоком окне заголовок крупнее шаблонного (3,6 rem
+     против 3,15). Больше нельзя: колонка текста на 1200 px полотне около 500 px, и при
+     4,2 rem заголовок разваливался на шесть строк и выталкивал фото из первого экрана
+     на 1536x864 (проверка prod-fix поймала). Ступени для низких окон ниже не трогаем,
+     там высота считается от svh. */
+  .s-hero h1 { font-size: calc(clamp(2.3rem, 3.9vw, 3.6rem) * var(--h1k, 1)); }
   .s-eyebrow { margin-bottom: 12px; font-size: .76rem; }
-  .s-lead { margin-top: 14px; font-size: 1.03rem; line-height: 1.5; max-width: 36em; }
-  .s-ticks { grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 20px; }
+  .s-lead { margin-top: 10px; font-size: 1.03rem; line-height: 1.5; max-width: 36em; }
+  .s-ticks { grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 14px; }
   .s-ticks li { padding-left: 28px; font-size: .93rem; }
   .s-ticks li::before { width: 19px; height: 19px; }
   .s-ticks li::after { left: 6px; top: calc(.1em + 4px); width: 5px; height: 9px; }
-  .s-rating { margin-top: 16px; font-size: .88rem; }
+  .s-rating { margin-top: 12px; font-size: .88rem; }
   .s-rating b { font-size: 1rem; }
-  .s-hero__photo { margin-top: 20px; }
+  .s-hero__photo { margin-top: 12px; }
   .s-hero__photo figcaption { font-size: .78rem; }
 
   /* форма записи: компактные чипы, услуги в две колонки */
@@ -319,12 +358,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 </style>
 </head>
-<body class="s-prod" id="top" data-wa="+7 912 980-91-89" data-tg="+79129809189" data-max="">
+<body class="s-prod" id="top" data-tg="+79129809189" data-max="" data-msg-channel="vk" data-msg-user="12months_perm">
 <header class="s-bar" data-s-bar>
   <a class="s-bar__brand" href="#top"><i aria-hidden="true"></i>Двенадцать месяцев</a>
   <div class="s-bar__right">
     <a class="s-bar__tel" href="tel:+79129809189">+7 912 980-91-89</a>
-    <a class="s-btn s-btn--sm" href="#widget">Записаться</a>
+    <a class="s-btn s-btn--sm" href="#prices">Выбрать услугу</a>
   </div>
 </header>
 <main>
@@ -346,8 +385,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <fieldset><legend>Время</legend><div class="s-chips" data-s-times></div></fieldset>
       <div class="s-bubble" aria-live="polite"><span class="s-bubble__label">Ваше сообщение</span><p data-s-bubble></p></div>
       <div class="s-send">
-        <a class="s-btn s-btn--wide" data-s-msg="whatsapp" href="#">Записаться в WhatsApp</a>
-        <a class="s-btn s-btn--ghost" data-s-msg="telegram" href="#">Telegram</a>
+        <a class="s-btn s-btn--wide" data-s-msg="msg" href="#">Записаться в ВКонтакте</a>
       </div>
       <p class="s-send__note" data-s-copied hidden>Текст скопирован, вставьте его в чат.</p>
       
@@ -399,20 +437,20 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <header class="s-section__head"><h2>Как проходит запись</h2></header>
     <ol class="s-steps">
       <li class="s-steps__item"><span class="s-steps__n">01</span><h3>Выбираете услугу и время</h3><p>На этой странице: услуга, день и время.</p></li>
-      <li class="s-steps__item"><span class="s-steps__n">02</span><h3>Заявка уходит в WhatsApp</h3><p>Администратор подтверждает запись.</p></li>
+      <li class="s-steps__item"><span class="s-steps__n">02</span><h3>Заявка уходит в мессенджер</h3><p>Администратор подтверждает запись.</p></li>
       <li class="s-steps__item"><span class="s-steps__n">03</span><h3>Приходите в салон</h3><p>Цокольный этаж, вход со двора.</p></li>
       <li class="s-steps__item"><span class="s-steps__n">04</span><h3>Мастер делает своё дело</h3><p>Что записали, то и делаем.</p></li>
       <li class="s-steps__item"><span class="s-steps__n">05</span><h3>Уходите с результатом</h3><p>Гости пишут, что возвращаются годами.</p></li>
     </ol>
   </section>
 
-  <section class="s-photos s-reveal" aria-label="Фото"><figure><img class="" src="assets/work1.webp" alt="Локоны и укладка, вид со спины" loading="lazy" decoding="async"></figure><figure><img class="" src="assets/work2.webp" alt="Маникюр с покрытием на руках" loading="lazy" decoding="async"></figure><figure><img class="" src="assets/work3.webp" alt="Блонд после окрашивания, вид со спины" loading="lazy" decoding="async"></figure></section>
+  <section class="s-photos s-reveal" aria-label="Фото"><figure><img class="" src="assets/work1.webp" alt="Локоны и укладка, вид со спины" loading="lazy" decoding="async"><figcaption>Локоны и укладка</figcaption></figure><figure><img class="" src="assets/work2.webp" alt="Маникюр с покрытием на руках" loading="lazy" decoding="async"><figcaption>Маникюр</figcaption></figure><figure><img class="" src="assets/work3.webp" alt="Блонд после окрашивания, вид со спины" loading="lazy" decoding="async"><figcaption>Блонд</figcaption></figure></section>
 
   <section class="s-section s-reveal">
     <header class="s-section__head"><h2>Что обещаем</h2></header>
     <ul class="s-promises">
       <li><h3>Мастера, к которым возвращаются</h3><p>В отзывах пишут, что ходят годами и приводят близких.</p></li>
-      <li><h3>Запись без звонка</h3><p>Заявка уходит в WhatsApp с готовым текстом, его остаётся отправить.</p></li>
+      <li><h3>Запись без звонка</h3><p>Заявка уходит в мессенджер с готовым текстом, его остаётся отправить.</p></li>
       <li><h3>Можно с ребёнком</h3><p>Есть детская зона, детей стригут с малых лет.</p></li>
     </ul>
   </section>
@@ -424,7 +462,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <li><blockquote>«Пользуюсь услугами данного салона уже несколько лет. Очень радуют девочки. Массаж, брови, депиляция больше»</blockquote><p class="s-reviews__who">Анна Якимова · 26 октября 2026</p></li>
       <li><blockquote>«Прекрасное место. Очень уютное и современное с доступными ценами, вежливый администратор и прекрасный мастер с заботой»</blockquote><p class="s-reviews__who">Эллада Рагимова · 25 октября 2026</p></li>
     </ul>
-    <p class="s-note">Отзывы с карточки салона в 2ГИС, без правок.</p>
+    <p class="s-note">Отзывы с карточки в 2ГИС, без правок.</p>
   </section>
 
   
@@ -436,11 +474,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <div><dt>Адрес</dt><dd>Улица Грибоедова, 74, цокольный этаж, Пермь</dd></div>
         <div><dt>Часы</dt><dd>ежедневно 10:00-21:00</dd></div>
         <div><dt>Телефон</dt><dd><a href="tel:+79129809189">+7 912 980-91-89</a></dd></div>
-        <div><dt>ВКонтакте</dt><dd><a href="https://vk.ru/12months_perm" target="_blank" rel="noopener">vk.ru/12months_perm</a></dd></div>      </dl>
+        <div><dt>ВКонтакте</dt><dd><a href="https://vk.ru/12months_perm" target="_blank" rel="noopener">vk.ru/12months_perm</a></dd></div>
+      </dl>
       <div class="s-contacts__actions">
         <a class="s-btn" href="#widget">Записаться</a>
-        <a class="s-btn s-btn--ghost" data-s-msg="whatsapp" href="#">WhatsApp</a>
-        <a class="s-btn s-btn--ghost" data-s-msg="telegram" href="#">Telegram</a>
+        
+        <a class="s-btn s-btn--ghost" data-s-msg="msg" href="#">Написать в ВКонтакте</a>
       </div>
     </div>
   </section>
@@ -448,7 +487,39 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 <footer class="s-foot"><p>Двенадцать месяцев · Пермь</p><p>Стрижки, окрашивание, маникюр, брови, ресницы, массаж и солярий</p></footer>
 <nav class="s-dock" aria-label="Быстрая связь"><a class="s-btn" href="#widget">Записаться</a><a class="s-btn s-btn--ghost" href="tel:+79129809189">Позвонить</a></nav>
 <script src="style.js" defer></script>
-<script id="fix-prod-dock">
+<script id="bar-cta">
+(function () {
+  var btn = document.querySelector('.s-bar .s-btn--sm');
+  if (!btn) return;
+  var mq = matchMedia('(max-width: 860px)');
+  function apply() {
+    if (mq.matches) { btn.textContent = 'Услуги'; btn.setAttribute('href', '#prices'); }
+    else { btn.textContent = 'Выбрать услугу'; btn.setAttribute('href', '#prices'); }
+  }
+  apply();
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+})();
+</script><script id="msg-route">
+(function () {
+  var channel = document.body.dataset.msgChannel;
+  var user = document.body.dataset.msgUser || '';
+  if (!channel) return;
+  addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-s-msg]') : null;
+    if (!a) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var bubble = document.querySelector('[data-s-bubble]');
+    var text = bubble ? bubble.textContent : '';
+    if (text && navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var note = document.querySelector('[data-s-copied]');
+    if (note) { note.hidden = false; setTimeout(function () { note.hidden = true; }, 5000); }
+    if (channel === 'max') window.open('https://max.ru/' + user, '_blank', 'noopener');
+    else if (channel === 'vk') window.open('https://vk.me/' + user, '_blank', 'noopener');
+    else if (channel === 'tg') window.open('https://t.me/' + user, '_blank', 'noopener');
+  }, true);
+})();
+</script><script id="fix-prod-dock">
 (function () {
   var dock = document.querySelector('.s-dock');
   if (!dock) return;
@@ -472,17 +543,5 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   setTimeout(check, 400);
 })();
 </script>
-<script id="bar-cta">
-(function () {
-  var btn = document.querySelector('.s-bar .s-btn--sm');
-  if (!btn) return;
-  var mq = matchMedia('(max-width: 860px)');
-  function apply() {
-    if (mq.matches) { btn.textContent = 'Услуги'; btn.setAttribute('href', '#prices'); }
-    else { btn.textContent = 'Записаться'; btn.setAttribute('href', '#widget'); }
-  }
-  apply();
-  if (mq.addEventListener) mq.addEventListener('change', apply);
-})();
-</script></body>
+</body>
 </html>
